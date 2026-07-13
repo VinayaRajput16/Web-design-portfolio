@@ -27,7 +27,7 @@ const CONTENT = {
   name: "Vinaya",
   mark: "V.",
   role: "Freelance Web Designer & Front-End Developer",
-  location: "Based in Lisbon — working worldwide",
+  location: "Based in Chhatrapati Sambhajinagar",
   email: "rajputvinaya16903@gmail.com",
   tagline: "I design & build websites that feel like they were made just for you.",
   sub: "Four years, many clients, one very tidy Figma file. I take small studios and solo founders from a blank page to a site people actually enjoy using.",
@@ -39,7 +39,7 @@ const CONTENT = {
   now: [
     ["Currently", "Freelance, full-time since 2023"],
     ["Stack", "React, Tailwind, Figma, Framer Motion"],
-    ["Based in", "Lisbon, PT — GMT+1"],
+    ["Based in", "Chhatrapati Sambhajinagar, IN — GMT+5:30"],
     ["Booking", "Projects starting Sept 2026"],
   ],
   projects: [
@@ -477,7 +477,7 @@ export default function FreelancePortfolio() {
               {CONTENT.name} — {CONTENT.role}.
             </h2>
             <p className="mt-6 text-ink-soft text-lg leading-relaxed max-w-xl">
-              I've spent the last decade in the space between design and
+              I've spent the last four years in the space between design and
               code: sketching layouts, then shipping them myself, so nothing
               gets lost in translation between a mockup and a live site.
               Most projects start with a messy brief and end with something

@@ -1,7 +1,7 @@
 // eslint-disable-next-line no-unused-vars
 import React, { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, ArrowRight, Menu, X, Mail } from "lucide-react";
-import { siGithub, siInstagram } from "simple-icons";
+import { siGithub } from "simple-icons";
 
 function BrandIcon({ icon, size = 18, className = "" }) {
   return (
@@ -42,42 +42,50 @@ const CONTENT = {
     ["Based in", "Chhatrapati Sambhajinagar, IN — GMT+5:30"],
     ["Booking", "Projects starting Sept 2026"],
   ],
+  // Personal / self-initiated builds — full stack projects with code to show
   projects: [
     {
       id: "01",
-      title: "Norrland Coffee Roasters",
-      role: "Brand + E-commerce",
+      title: "EventFlow",
+      role: "Event Management Platform",
       year: "2026",
-      tags: ["Shopify", "Brand", "Photography"],
-      blurb: "A full rebrand and store rebuild for a small-batch roaster — went from a templated store to a 34% lift in checkout completion.",
+      tags: ["React", "Node.js", "PostgreSQL", "Prisma", "JWT"],
+      blurb: "A full-stack platform for organizers to run entire event lifecycles — I designed the data architecture myself, from venues and seat categories to ticket types, plus an automated seat-allocation and visual seat-mapping system.",
       rot: "-3deg",
+      href: "https://ems-flame-nu.vercel.app",
+      github: "https://github.com/VinayaRajput16/EMS",
     },
     {
       id: "02",
-      title: "Fielding & Rowe LLP",
-      role: "Marketing Site",
+      title: "Personal Finance Tracker",
+      role: "Full Stack Application",
       year: "2025",
-      tags: ["React", "CMS", "Accessibility"],
-      blurb: "A calm, credible site for a boutique law firm, built on a headless CMS their team can actually edit without calling me.",
+      tags: ["React", "Node.js", "MongoDB", "Chart.js", "JWT"],
+      blurb: "A finance app for tracking income and expenses with JWT-secured, user-specific data and Chart.js dashboards that surface monthly trends, balances, and spending patterns in real time.",
       rot: "2deg",
+      href: "https://personal-finance-tracker-zeta-ecru.vercel.app",
+      github: "https://github.com/VinayaRajput16/Personal-Finance-Tracker",
     },
+  ],
+  // Live client work currently in production
+  ongoing: [
     {
-      id: "03",
-      title: "Loop Studio Membership",
-      role: "Product Design",
-      year: "2025",
-      tags: ["SaaS", "Design System", "Onboarding"],
-      blurb: "Designed and shipped the member dashboard for a fitness studio's booking product, plus the component library behind it.",
+      id: "01",
+      title: "Tapdiya Classes",
+      role: "Coaching Institute Website",
+      tagline: "Turning Potential Into Performance",
+      blurb: "A site for a coaching institute running Class X & XII (State Board, CBSE) and MHT-CET prep in Aurangabad, built to make enrolment and course details easy to find for parents and students.",
       rot: "-2deg",
+      href: "https://tapadiya-classes.vercel.app/",
     },
     {
-      id: "04",
-      title: "Almara Ceramics",
-      role: "Portfolio Site",
-      year: "2024",
-      tags: ["Webflow", "Motion", "Photography"],
-      blurb: "A quiet, image-led portfolio for a ceramicist, built around a custom lightbox and a print shop that runs itself.",
-      rot: "3deg",
+      id: "02",
+      title: "Global Gurukul School",
+      role: "Pre-Primary School Website",
+      tagline: "Where Roots Meet Wings",
+      blurb: "A warm, play-first site for a pre-primary school serving ages 1.5–6, blending a traditional gurukul feel with a modern classroom experience for prospective families.",
+      rot: "2deg",
+      href: "https://global-gurukul-nine.vercel.app/",
     },
   ],
   process: [
@@ -86,35 +94,15 @@ const CONTENT = {
     ["03", "Build", "Hand-coded in React and Tailwind — fast, accessible, and easy to hand off to your team."],
     ["04", "Launch", "QA across devices, a soft launch checklist, and two weeks of support once you're live."],
   ],
-  testimonials: [
-    {
-      quote: "Vinaya turned a vague Pinterest board into a site that finally sounds like us. She asks better questions than most agencies twice her size.",
-      name: "Elin Sørensen",
-      title: "Founder, Norrland Coffee Roasters",
-      rot: "-2deg",
-    },
-    {
-      quote: "Fast, precise, and refreshingly low-drama. We shipped in five weeks and haven't needed to touch the code since.",
-      name: "Owen Fielding",
-      title: "Partner, Fielding & Rowe",
-      rot: "1.5deg",
-    },
-    {
-      quote: "The kind of freelancer who tells you the truth about your own idea. The site converts better than our last two combined.",
-      name: "Priya Nandan",
-      title: "Founder, Loop Studio",
-      rot: "-1deg",
-    },
-  ],
   social: [
-    { label: "GitHub", href: "https://github.com/VinayaRajpu16", icon: siGithub },
-    { label: "Instagram", href: "#", icon: siInstagram },
+    { label: "GitHub", href: "https://github.com/VinayaRajput16", icon: siGithub },
   ],
 };
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
+  { label: "Ongoing", href: "#ongoing" },
   { label: "Process", href: "#process" },
   { label: "Contact", href: "#contact" },
 ];
@@ -256,18 +244,6 @@ export default function FreelancePortfolio() {
           border-color: var(--ink);
         }
 
-        .quote-card {
-          --rot: 0deg;
-          background: var(--paper);
-          border: 1px solid var(--line);
-          transform: rotate(var(--rot));
-          transition: transform .3s ease, box-shadow .3s ease;
-        }
-        .quote-card:hover {
-          transform: rotate(0deg) translateY(-4px);
-          box-shadow: 0 16px 32px -20px rgba(23,19,43,0.4);
-        }
-
         .stamp {
           border: 1.5px dashed var(--ink);
         }
@@ -308,6 +284,24 @@ export default function FreelancePortfolio() {
         .focus-ring:focus-visible {
           outline: 2px solid var(--lime);
           outline-offset: 3px;
+        }
+
+        .live-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-family: 'JetBrains Mono', monospace;
+          font-size: 10px;
+          letter-spacing: 0.08em;
+          padding: 4px 10px;
+          border: 1px solid var(--line);
+          color: var(--ink-soft);
+        }
+        .live-dot {
+          width: 6px;
+          height: 6px;
+          border-radius: 999px;
+          background: var(--coral);
         }
       `}</style>
 
@@ -498,34 +492,123 @@ export default function FreelancePortfolio() {
         </div>
       </section>
 
-      {/* ---------- WORK ---------- */}
+      {/* ---------- WORK (personal projects) ---------- */}
       <section id="work" className="bg-paper-alt px-6 md:px-8 py-24 md:py-32">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-end justify-between flex-wrap gap-4 mb-16">
             <div>
               <div className="f-mono text-xs tracking-widest text-coral mb-4">
-                SELECTED WORK
+                PERSONAL PROJECTS
               </div>
               <h2 className="f-display text-4xl md:text-5xl leading-tight">
-                A small catalog of<br />recent projects.
+                Full stack builds,<br />end to end.
               </h2>
             </div>
             <p className="f-mono text-xs text-ink-soft max-w-[220px] leading-relaxed">
-              Four cards, four clients. Case studies on request — just ask.
+              Self-initiated projects — real architecture decisions, live demos, and open code.
             </p>
           </div>
 
           <div className="grid sm:grid-cols-2 gap-x-8 gap-y-14">
             {CONTENT.projects.map((p) => (
+              <div
+                key={p.id}
+                className="index-card group block p-7"
+                style={{ ["--rot"]: p.rot }}
+              >
+                <a
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-ring block"
+                >
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="f-mono text-xs tracking-widest text-coral">
+                      №{p.id} — {p.year}
+                    </span>
+                    <ArrowUpRight
+                      size={18}
+                      strokeWidth={2}
+                      className="text-ink-soft group-hover:text-ink group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                    />
+                  </div>
+
+                  <h3 className="f-display text-2xl md:text-[1.7rem] leading-snug mb-2">
+                    {p.title}
+                  </h3>
+                  <p className="f-mono text-[11px] tracking-wider text-ink-soft mb-4">
+                    {p.role.toUpperCase()}
+                  </p>
+                  <p className="text-sm text-ink-soft leading-relaxed mb-6">
+                    {p.blurb}
+                  </p>
+
+                  <div className="flex flex-wrap gap-2 pb-4">
+                    {p.tags.map((t) => (
+                      <span
+                        key={t}
+                        className="f-mono text-[10px] tracking-wide px-2.5 py-1 border border-line text-ink-soft"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </a>
+
+                <div className="flex items-center gap-4 pt-4 border-t border-line">
+                  <a
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="f-mono text-[11px] tracking-wide text-ink-soft hover:text-ink link-underline focus-ring"
+                  >
+                    Live demo ↗
+                  </a>
+                  <a
+                    href={p.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="f-mono text-[11px] tracking-wide text-ink-soft hover:text-ink link-underline focus-ring"
+                  >
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- ONGOING PROJECTS ---------- */}
+      <section id="ongoing" className="bg-paper px-6 md:px-8 py-24 md:py-32">
+        <div className="max-w-6xl mx-auto">
+          <div className="flex items-end justify-between flex-wrap gap-4 mb-16">
+            <div>
+              <div className="f-mono text-xs tracking-widest text-coral mb-4">
+                ONGOING PROJECTS
+              </div>
+              <h2 className="f-display text-4xl md:text-5xl leading-tight">
+                Currently live<br />for real clients.
+              </h2>
+            </div>
+            <p className="f-mono text-xs text-ink-soft max-w-[220px] leading-relaxed">
+              Sites in active use right now — built and shipped for local institutions.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-x-8 gap-y-14">
+            {CONTENT.ongoing.map((p) => (
               <a
                 key={p.id}
-                href="#"
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="index-card group block p-7 focus-ring"
                 style={{ ["--rot"]: p.rot }}
               >
                 <div className="flex items-center justify-between mb-6">
-                  <span className="f-mono text-xs tracking-widest text-coral">
-                    №{p.id} — {p.year}
+                  <span className="live-pill">
+                    <span className="live-dot" /> LIVE
                   </span>
                   <ArrowUpRight
                     size={18}
@@ -534,25 +617,20 @@ export default function FreelancePortfolio() {
                   />
                 </div>
 
-                <h3 className="f-display text-2xl md:text-[1.7rem] leading-snug mb-2">
+                <h3 className="f-display text-2xl md:text-[1.7rem] leading-snug mb-1">
                   {p.title}
                 </h3>
-                <p className="f-mono text-[11px] tracking-wider text-ink-soft mb-4">
-                  {p.role.toUpperCase()}
+                <p className="f-mono text-[11px] tracking-wider text-coral mb-4">
+                  {p.tagline.toUpperCase()}
                 </p>
                 <p className="text-sm text-ink-soft leading-relaxed mb-6">
                   {p.blurb}
                 </p>
 
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-line">
-                  {p.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="f-mono text-[10px] tracking-wide px-2.5 py-1 border border-line text-ink-soft"
-                    >
-                      {t}
-                    </span>
-                  ))}
+                <div className="pt-4 border-t border-line">
+                  <span className="f-mono text-[11px] tracking-wide text-ink-soft">
+                    {p.role.toUpperCase()}
+                  </span>
                 </div>
               </a>
             ))}
@@ -561,7 +639,7 @@ export default function FreelancePortfolio() {
       </section>
 
       {/* ---------- PROCESS ---------- */}
-      <section id="process" className="bg-paper px-6 md:px-8 py-24 md:py-32">
+      <section id="process" className="bg-paper-alt px-6 md:px-8 py-24 md:py-32">
         <div className="max-w-6xl mx-auto">
           <div className="f-mono text-xs tracking-widest text-coral mb-4">
             HOW WE'D WORK TOGETHER
@@ -579,38 +657,6 @@ export default function FreelancePortfolio() {
                 <span className="f-mono text-sm text-coral">{num}</span>
                 <h3 className="f-display text-2xl mt-3 mb-3">{title}</h3>
                 <p className="text-sm text-ink-soft leading-relaxed">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- TESTIMONIALS ---------- */}
-      <section className="bg-paper-alt px-6 md:px-8 py-24 md:py-32">
-        <div className="max-w-6xl mx-auto">
-          <div className="f-mono text-xs tracking-widest text-coral mb-4">
-            KIND WORDS
-          </div>
-          <h2 className="f-display text-4xl md:text-5xl leading-tight max-w-2xl mb-16">
-            From people I've built things with.
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {CONTENT.testimonials.map((t) => (
-              <div
-                key={t.name}
-                className="quote-card p-7"
-                style={{ ["--rot"]: t.rot }}
-              >
-                <p className="f-display text-lg leading-snug mb-8 italic">
-                  “{t.quote}”
-                </p>
-                <div className="border-t border-line pt-4">
-                  <p className="text-sm font-medium">{t.name}</p>
-                  <p className="f-mono text-[11px] tracking-wide text-ink-soft mt-1">
-                    {t.title.toUpperCase()}
-                  </p>
-                </div>
               </div>
             ))}
           </div>
@@ -656,6 +702,8 @@ export default function FreelancePortfolio() {
                 <a
                   key={label}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   className="text-paper-soft hover:text-lime transition-colors focus-ring"
                 >
